@@ -181,6 +181,51 @@ export PKG_CONFIG_PATH="/usr/local/opt/openblas/lib/pkgconfig:$PKG_CONFIG_PATH"
 export PATH="/usr/local/opt/icu4c@77/bin:$PATH"
 export PATH="/usr/local/opt/icu4c@77/sbin:$PATH"
 
+# ======================
+# sync vitessce
+# ======================
+syncvitessce() {
+    bash /Users/yulong/RESEARCH/IDV_human_retina/scripts/sync_vitessce_git.sh "$@" &&
+        cd /Users/yulong/RESEARCH/IDV_vitessce
+}
+
+alias syncdryvitessce=syncvitessce --dry-run
+
+# ==========================================
+# IDV Human Retina - Server to Local Sync
+# ==========================================
+_retina_rsync() {
+    rsync -avzhu --progress --delete \
+          --exclude='/Cadisha/' \
+          --exclude='umap_test2/' \
+          --exclude='.ipynb_checkpoints/' \
+          --exclude='__pycache__/' \
+          --exclude='*.pyc' \
+          --exclude='*.pyo' \
+          --exclude='.DS_Store' \
+          --exclude='.git/' \
+          --exclude='.pytest_cache/' \
+          --exclude='.mypy_cache/' \
+          --exclude='.ruff_cache/' \
+          --exclude='.venv/' \
+          --exclude='*.tmp' \
+          --exclude='*.swp' \
+          "$@" \
+          -e 'ssh -o ProxyCommand="/usr/local/bin/cloudflared access ssh --hostname %h"' \
+          niuyl@idv7920.bio-nutshell.org:/home/niuyl/Documents/ \
+          /Users/yulong/RESEARCH/IDV_human_retina/scripts/
+}
+
+# Preview synchronization
+sync_retina_preview() {
+    _retina_rsync --dry-run --itemize-changes
+}
+
+# Execute synchronization
+sync_retina() {
+    _retina_rsync
+}
+
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!
 __conda_setup="$('/Users/yulong/Tools/miniconda/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
