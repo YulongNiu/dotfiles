@@ -189,7 +189,7 @@ syncvitessce() {
         cd /Users/yulong/RESEARCH/IDV_vitessce
 }
 
-alias syncdryvitessce=syncvitessce --dry-run
+alias syncvitesscedry=syncvitessce --dry-run
 
 # ==========================================
 # IDV Human Retina - Server to Local Sync
